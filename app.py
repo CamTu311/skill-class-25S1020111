@@ -45,6 +45,9 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
     if not ma_sv or not lop_cu or not lop_moi:
         return False
 
+    if lop_cu == lop_moi:
+        return False
+
     cls_cu = _tim_lop(lop_cu)
     cls_moi = _tim_lop(lop_moi)
     if cls_cu is None or cls_moi is None:
