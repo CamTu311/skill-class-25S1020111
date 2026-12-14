@@ -42,7 +42,26 @@ def xem_lop():
 
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
-    pass
+    if not ma_sv or not lop_cu or not lop_moi:
+        return False
+
+    cls_cu = _tim_lop(lop_cu)
+    cls_moi = _tim_lop(lop_moi)
+    if cls_cu is None or cls_moi is None:
+        return False
+
+    if ma_sv not in cls_cu["ds_sv"]:
+        return False
+
+    if ma_sv in cls_moi["ds_sv"]:
+        return False
+
+    if len(cls_moi["ds_sv"]) >= cls_moi["si_so"]:
+        return False
+
+    cls_cu["ds_sv"].remove(ma_sv)
+    cls_moi["ds_sv"].append(ma_sv)
+    return True
 
 
 if __name__ == "__main__":
