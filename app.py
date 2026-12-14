@@ -36,7 +36,7 @@ def xem_lop():
     tong_hoc_phi = 0
     for item in lop:
         so_sv = len(item["ds_sv"])
-        print(f"{item['ma']} - {item['ten']}: {so_sv}/{item['si_so']}")
+        print(f"{item['ma']} | {item['ten']} | Đã đăng ký: {so_sv}/{item['si_so']}")
         tong_hoc_phi += so_sv * HOC_PHI
     return tong_hoc_phi
 
